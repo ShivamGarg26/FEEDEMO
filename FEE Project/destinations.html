@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - ExploreEase</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Left-aligned Logo -->
+            <div class="nav-logo-left">
+                <a href="index.html" class="left-logo-link">
+                    <div class="left-logo-content">
+                        <span class="logo-icon-travel">✈️</span>
+                        <span class="logo-text-gradient">ExploreEase</span>
+                        <span class="logo-icon-compass">🧭</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Menu with substantial spacing -->
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="destinations.html" class="nav-link active">Destinations</a>
+                <a href="budget-planner.html" class="nav-link">Budget Planner</a>
+                <a href="trip-requirements.html" class="nav-link">Checklist</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link login-btn">Login</a>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-icon" onclick="toggleSettings()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.14 12.94C19.18 12.64 19.2 12.33 19.2 12C19.2 11.67 19.18 11.36 19.14 11.06L21.69 9.06C21.89 8.90 21.97 8.64 21.84 8.43L19.54 4.57C19.40 4.33 19.12 4.25 18.88 4.34L16.04 5.64C15.48 5.20 14.87 4.84 14.19 4.60L13.8 1.60C13.75 1.33 13.52 1.13 13.25 1.13H10.75C10.48 1.13 10.25 1.33 10.20 1.60L9.81 4.60C9.13 4.84 8.52 5.21 7.96 5.64L5.12 4.34C4.88 4.24 4.59 4.33 4.45 4.57L2.15 8.43C2.02 8.64 2.11 8.90 2.31 9.06L4.86 11.06C4.82 11.36 4.8 11.67 4.8 12C4.8 12.33 4.82 12.64 4.86 12.94L2.31 14.94C2.11 15.10 2.02 15.36 2.15 15.57L4.45 19.43C4.59 19.67 4.87 19.75 5.12 19.66L7.96 18.36C8.52 18.80 9.13 19.16 9.81 19.40L10.20 22.40C10.25 22.67 10.48 22.87 10.75 22.87H13.25C13.52 22.87 13.75 22.67 13.80 22.40L14.19 19.40C14.87 19.16 15.48 18.79 16.04 18.36L18.88 19.66C19.12 19.76 19.40 19.67 19.54 19.43L21.84 15.57C21.97 15.36 21.88 15.10 21.69 14.94L19.14 12.94ZM12 15.6C10.32 15.6 8.96 14.24 8.96 12.56C8.96 10.88 10.32 9.52 12 9.52C13.68 9.52 15.04 10.88 15.04 12.56C15.04 14.24 13.68 15.6 12 15.6Z" fill="#2c3e50"/>
+                    </svg>
+                </div>
+                <div class="settings-dropdown" id="settingsDropdown">
+                    <div class="settings-header">
+                        <div class="user-avatar-small">
+                            <span id="navUserInitial">U</span>
+                        </div>
+                        <div class="user-info-small">
+                            <span id="navUserName">User Name</span>
+                            <span id="navUserEmail">user@email.com</span>
+                        </div>
+                    </div>
+                    <div class="settings-menu">
+                        <a href="#" onclick="showProfileModal()" class="settings-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#666"/>
+                            </svg> Profile
+                        </a>
+                        <a href="#" onclick="showHistoryModal()" class="settings-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 3C8.03 3 4 7.03 4 12H1L4.89 15.89L4.96 16.03L9 12H6C6 8.13 9.13 5 13 5S20 8.13 20 12 16.87 19 13 19C11.07 19 9.32 18.21 8.06 16.94L6.64 18.36C8.27 19.99 10.51 21 13 21C17.97 21 22 16.97 22 12S17.97 3 13 3Z" fill="#666"/>
+                            </svg> Trip History
+                        </a>
+                        <div class="settings-divider"></div>
+                        <a href="#" onclick="logout()" class="settings-item logout-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.59L17 17L22 12L17 7ZM4 5H12V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H12V19H4V5Z" fill="#e74c3c"/>
+                            </svg> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Destinations Section -->
+    <section class="destinations-section">
+        <div class="container">
+            <h2>Explore Amazing Destinations</h2>
+
+            <!-- Destinations Grid -->
+            <div id="destinationsGrid" class="destinations-grid">
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Goa_beach.jpg/400px-Goa_beach.jpg" alt="Goa, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Goa, India</h3>
+                    <p><strong>Attractions:</strong> Calangute Beach, Fort Aguada, Dudhsagar Falls, Basilica of Bom Jesus</p>
+                    <p><strong>Local Food:</strong> Fish Curry, Prawns, Bebinca, Feni, Seafood Thali</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit during monsoon for waterfalls. Respect local customs at churches. Best time: November to May.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Dosa.jpg/400px-Dosa.jpg" alt="Kerala, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Kerala, India</h3>
+                    <p><strong>Attractions:</strong> Backwaters of Alleppey, Munnar Tea Gardens, Periyar Wildlife Sanctuary, Kovalam Beach</p>
+                    <p><strong>Local Food:</strong> Appam with Stew, Puttu, Avial, Fish Curry, Sadhya</p>
+                    <p><strong>Budget Category:</strong> Medium</p>
+                    <p><strong>Travel Tips:</strong> Take a houseboat cruise in backwaters. Visit during Onam festival. Best time: September to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Jaisalmer_Desert.jpg/400px-Jaisalmer_Desert.jpg" alt="Rajasthan, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Rajasthan, India</h3>
+                    <p><strong>Attractions:</strong> Amber Fort, City Palace Jaipur, Jaisalmer Fort, Udaipur City Palace</p>
+                    <p><strong>Local Food:</strong> Dal Baati Churma, Laal Maas, Gatte ki Sabzi, Ker Sangri, Rajasthani Thali</p>
+                    <p><strong>Budget Category:</strong> Medium</p>
+                    <p><strong>Travel Tips:</strong> Stay in heritage hotels. Visit during desert festivals. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Manali,_Himachal_Pradesh.jpg/400px-Manali,_Himachal_Pradesh.jpg" alt="Himachal Pradesh, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Himachal Pradesh, India</h3>
+                    <p><strong>Attractions:</strong> Shimla, Manali, Dharamshala, Rohtang Pass, Solang Valley</p>
+                    <p><strong>Local Food:</strong> Dham, Chana Madra, Siddu, Patande, Apple Cider</p>
+                    <p><strong>Budget Category:</strong> Medium</p>
+                    <p><strong>Travel Tips:</strong> Carry warm clothes. Get inner line permits for restricted areas. Best time: March to June, September to November.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Rishikesh_Ganga.jpg/400px-Rishikesh_Ganga.jpg" alt="Uttarakhand, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Uttarakhand, India</h3>
+                    <p><strong>Attractions:</strong> Rishikesh, Haridwar, Nainital, Mussoorie, Valley of Flowers</p>
+                    <p><strong>Local Food:</strong> Aloo Ke Gutke, Kafuli, Jhangora, Bal Mithai, Garhwali Cuisine</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit during Char Dham Yatra. Stay in ashrams for spiritual experience. Best time: March to June.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Dal_Lake%2C_Srinagar.jpg/400px-Dal_Lake%2C_Srinagar.jpg" alt="Jammu & Kashmir, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Jammu & Kashmir, India</h3>
+                    <p><strong>Attractions:</strong> Dal Lake, Gulmarg, Pahalgam, Srinagar Mughal Gardens, Sonamarg</p>
+                    <p><strong>Local Food:</strong> Roganjosh, Yakhni, Dum Aloo, Kashmiri Pulao, Kahwa Tea</p>
+                    <p><strong>Budget Category:</strong> Medium</p>
+                    <p><strong>Travel Tips:</strong> Get proper permits. Respect local culture. Best time: April to October.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Red_Fort%2C_Delhi.jpg/400px-Red_Fort%2C_Delhi.jpg" alt="Delhi, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Delhi, India</h3>
+                    <p><strong>Attractions:</strong> Red Fort, India Gate, Qutub Minar, Lotus Temple, Chandni Chowk</p>
+                    <p><strong>Local Food:</strong> Butter Chicken, Chole Bhature, Paratha, Kulfi, Street Food</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Use metro for transportation. Visit during Republic Day parade. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Bollywood.jpg/400px-Bollywood.jpg" alt="Mumbai, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Mumbai, India</h3>
+                    <p><strong>Attractions:</strong> Gateway of India, Marine Drive, Elephanta Caves, Bollywood Studios</p>
+                    <p><strong>Local Food:</strong> Vada Pav, Pav Bhaji, Bhel Puri, Misal Pav, Seafood</p>
+                    <p><strong>Budget Category:</strong> Medium</p>
+                    <p><strong>Travel Tips:</strong> Use local trains. Visit during monsoon for different experience. Best time: November to May.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bangalore_skyline.jpg/400px-Bangalore_skyline.jpg" alt="Bangalore, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Bangalore, India</h3>
+                    <p><strong>Attractions:</strong> Cubbon Park, Bangalore Palace, ISKCON Temple, Lalbagh Botanical Garden</p>
+                    <p><strong>Local Food:</strong> Masala Dosa, Bisi Bele Bath, Filter Coffee, Ragi Mudde, Biryani</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Explore tech parks. Visit during Dasara festival. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Marina_Beach_Chennai.JPG/400px-Marina_Beach_Chennai.JPG" alt="Chennai, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Chennai, India</h3>
+                    <p><strong>Attractions:</strong> Marina Beach, Kapaleeshwarar Temple, Fort St. George, San Thome Basilica</p>
+                    <p><strong>Local Food:</strong> Idli Sambar, Dosa, Chettinad Cuisine, Filter Coffee, Pongal</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit during Pongal festival. Explore colonial architecture. Best time: December to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kolkata_tram.jpg/400px-Kolkata_tram.jpg" alt="Kolkata, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Kolkata, India</h3>
+                    <p><strong>Attractions:</strong> Victoria Memorial, Howrah Bridge, Kalighat Temple, South City Mall</p>
+                    <p><strong>Local Food:</strong> Rosogolla, Shorshe Ilish, Phuchka, Biryani, Sandesh</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit during Durga Puja. Take tram rides. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Taj-Mahal.jpg/400px-Taj-Mahal.jpg" alt="Agra, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Agra, India</h3>
+                    <p><strong>Attractions:</strong> Taj Mahal, Agra Fort, Fatehpur Sikri, Itmad-ud-Daulah</p>
+                    <p><strong>Local Food:</strong> Petha, Dal Moth, Bedai, Paratha, Kebabs</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit at sunrise/sunset. Buy marble crafts. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Hawa_Mahal%2C_Jaipur.jpg/400px-Hawa_Mahal%2C_Jaipur.jpg" alt="Jaipur, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Jaipur, India</h3>
+                    <p><strong>Attractions:</strong> Hawa Mahal, Amber Fort, City Palace, Jantar Mantar, Jal Mahal</p>
+                    <p><strong>Local Food:</strong> Dal Baati Churma, Laal Maas, Gatte ki Sabzi, Rajasthani Sweets</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Stay in havelis. Visit during elephant festival. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Varanasi_Ghats.jpg/400px-Varanasi_Ghats.jpg" alt="Varanasi, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Varanasi, India</h3>
+                    <p><strong>Attractions:</strong> Ganges Ghats, Kashi Vishwanath Temple, Sarnath, Ramnagar Fort</p>
+                    <p><strong>Local Food:</strong> Kachori, Banarasi Paan, Rabri, Lassi, Street Food</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Take boat ride on Ganges. Visit during festivals. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Golden_Temple%2C_Amritsar.jpg/400px-Golden_Temple%2C_Amritsar.jpg" alt="Amritsar, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Amritsar, India</h3>
+                    <p><strong>Attractions:</strong> Golden Temple, Jallianwala Bagh, Wagah Border, Partition Museum</p>
+                    <p><strong>Local Food:</strong> Sarson da Saag, Makki di Roti, Kulcha, Lassi, Chole Bhature</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit Golden Temple early morning. Experience border ceremony. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Mysore_Palace_front_view.jpg/400px-Mysore_Palace_front_view.jpg" alt="Mysore, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Mysore, India</h3>
+                    <p><strong>Attractions:</strong> Mysore Palace, Chamundi Hill, Brindavan Gardens, Jaganmohan Palace</p>
+                    <p><strong>Local Food:</strong> Mysore Pak, Kosambari, Bisi Bele Bath, Maddur Vada, Filter Coffee</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit during Dasara festival. Explore sandalwood factories. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Hyderabad_Charminar.jpg/400px-Hyderabad_Charminar.jpg" alt="Hyderabad, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Hyderabad, India</h3>
+                    <p><strong>Attractions:</strong> Charminar, Golconda Fort, Hussain Sagar, Salar Jung Museum</p>
+                    <p><strong>Local Food:</strong> Hyderabadi Biryani, Haleem, Irani Chai, Double Ka Meetha, Kebabs</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Try pearl shopping. Visit during Ramzan for special atmosphere. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Sabarmati_Ashram_-_View_from_the_main_gate.jpg/400px-Sabarmati_Ashram_-_View_from_the_main_gate.jpg" alt="Ahmedabad, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Ahmedabad, India</h3>
+                    <p><strong>Attractions:</strong> Sabarmati Ashram, Kankaria Lake, Sidi Saiyyed Mosque, Calico Museum</p>
+                    <p><strong>Local Food:</strong> Dhokla, Khakra, Thepla, Fafda, Undhiyu</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Explore textile markets. Visit during Uttarayan festival. Best time: October to March.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Shaniwar_Wada_Pune.jpg/400px-Shaniwar_Wada_Pune.jpg" alt="Pune, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Pune, India</h3>
+                    <p><strong>Attractions:</strong> Aga Khan Palace, Shaniwar Wada, Parvati Hill, Pune Okayama Friendship Garden</p>
+                    <p><strong>Local Food:</strong> Misal Pav, Poha, Thalipeeth, Shrikhand, Puran Poli</p>
+                    <p><strong>Budget Category:</strong> Low</p>
+                    <p><strong>Travel Tips:</strong> Visit during Ganesh festival. Explore educational institutions. Best time: October to May.</p>
+                </div>
+                <div class="destination-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Tea_Garden_Darjeeling.JPG/400px-Tea_Garden_Darjeeling.JPG" alt="Darjeeling, India" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Unavailable';">
+                    <h3>Darjeeling, India</h3>
+                    <p><strong>Attractions:</strong> Tiger Hill, Batasia Loop, Peace Pagoda, Darjeeling Himalayan Railway</p>
+                    <p><strong>Local Food:</strong> Momos, Thukpa, Gundruk, Kinema, Darjeeling Tea</p>
+                    <p><strong>Budget Category:</strong> Medium</p>
+                    <p><strong>Travel Tips:</strong> Take toy train ride. Visit during tea festival. Best time: March to May, September to November.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ExploreEase</h3>
+                    <p>Your trusted guide to exploring the incredible diversity and beauty of India.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="budget-planner.html">Budget Planner</a></li>
+                        <li><a href="trip-requirements.html">Checklist</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">Facebook</a>
+                        <a href="#" class="social-icon">Twitter</a>
+                        <a href="#" class="social-icon">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ExploreEase. All rights reserved. Made with ❤️ for Incredible India.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
